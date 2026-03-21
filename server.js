@@ -265,7 +265,7 @@ app.post('/api/auth/login', async (req, res) => {
     }
     const user = users.find(u => u.email === email);
     if (!user) {
-        return res.status(401).json({ error: 'Invalid credentials' });
+        return res.status(401).json({ error: 'Неверный логин или пароль' });
     }
     if (!user.isActive) {
         return res.status(401).json({ error: 'Account blocked' });
